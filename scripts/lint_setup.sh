@@ -18,12 +18,15 @@ function setup_lint {
     -type f
     -name '*.go'
     ! -name '*.pb.go'
+    ! -name '*.connect.go' \
     ! -name 'mock_*.go'
     ! -name 'mocks_*.go'
     ! -name 'mocks.go'
     ! -name 'mock.go'
     ! -name 'gen_*.go'
     ! -path './**/*mock/*.go'
+    ! -name '*.canoto.go' \
+    ! -name '*.bindings.go'
   )
 
   # Combined loop: build both upstream licensed find and exclude args
@@ -65,7 +68,7 @@ function setup_lint {
   # copy avalanche file to temp directory to edit
   AVALANCHE_LINT_FILE="$(mktemp -d)/.avalanche-golangci.yml"
   echo "Avalanche lint file at: $AVALANCHE_LINT_FILE"
-  cp .avalanche-golangci.yml "$AVALANCHE_LINT_FILE"
+  cp .golangci.yml "$AVALANCHE_LINT_FILE"
 
   # Exclude all upstream files dynamically
   echo "    paths-except:" >> "$AVALANCHE_LINT_FILE"
